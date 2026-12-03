@@ -1,0 +1,720 @@
+// ============================================================
+// MyTertiary ZA — Full script.js
+// ============================================================
+
+// ---------- INSTITUTIONS DATA ----------
+const STATIC_INSTITUTIONS = [{
+    id: 1, name: "University of Cape Town", abbr: "UCT", type: "University",
+    province: "Western Cape", city: "Cape Town",
+    description: "A leading research-intensive university known for academic excellence, innovation, and strong programmes across science, engineering, medicine, commerce, law, and the humanities.",
+    website: "https://www.uct.ac.za/", appUrl: "https://applyonline.uct.ac.za/",
+    appOpenDate: "April 2026", appCloseDate: "September 2026",
+    appFee: "R100", appPeriodOpen: "April", appPeriodClose: "September", status: "open",
+    logo: "uct.jpeg"
+}, {
+    id: 2, name: "University of the Witwatersrand", abbr: "Wits", type: "University",
+    province: "Gauteng", city: "Johannesburg",
+    description: "A research-driven university recognised for academic excellence and strong programmes in medicine, engineering, science, commerce, law, and the humanities.",
+    website: "https://www.wits.ac.za/", appUrl: "https://www.wits.ac.za/applications/",
+    appOpenDate: "", appCloseDate: "", appFee: "",
+    appPeriodOpen: "March", appPeriodClose: "September", status: "open",
+    logo: "wits.jpeg"
+}, {
+    id: 3, name: "University of Pretoria", abbr: "UP", type: "University",
+    province: "Gauteng", city: "Pretoria",
+    description: "A comprehensive university offering a wide range of programmes, with strong academic and research opportunities across engineering, health sciences, law, education, business, and science.",
+    website: "https://www.up.ac.za/", appUrl: "https://www.up.ac.za/online-application",
+    appOpenDate: "", appCloseDate: "", appFee: "",
+    appPeriodOpen: "April", appPeriodClose: "September", status: "open",
+    logo: "up.jpeg"
+}, {
+    id: 4, name: "Stellenbosch University", abbr: "SU", type: "University",
+    province: "Western Cape", city: "Stellenbosch",
+    description: "A research-intensive university known for academic excellence, innovation, and strong programmes in science, engineering, medicine, agriculture, business, law, and the humanities.",
+    website: "https://www.sun.ac.za/", appUrl: "https://student.sun.ac.za/",
+    appOpenDate: "", appCloseDate: "", appFee: "",
+    appPeriodOpen: "March", appPeriodClose: "September", status: "open",
+    logo: "sun.jpeg"
+}, {
+    id: 5, name: "University of Johannesburg", abbr: "UJ", type: "University",
+    province: "Gauteng", city: "Johannesburg",
+    description: "A modern, comprehensive university offering career-focused and research-based programmes across engineering, technology, business, health sciences, education, and the humanities.",
+    website: "https://www.uj.ac.za/", appUrl: "https://www.uj.ac.za/apply/",
+    appOpenDate: "", appCloseDate: "", appFee: "",
+    appPeriodOpen: "April", appPeriodClose: "October", status: "open",
+    logo: "uj.jpeg"
+}, {
+    id: 6, name: "University of KwaZulu-Natal", abbr: "UKZN", type: "University",
+    province: "KwaZulu-Natal", city: "Durban",
+    description: "A major research university offering diverse programmes with particular strengths in health sciences, engineering, agriculture, science, humanities, law, and commerce.",
+    website: "https://www.ukzn.ac.za/", appUrl: "https://applications.ukzn.ac.za/apply/",
+    appOpenDate: "", appCloseDate: "", appFee: "",
+    appPeriodOpen: "April", appPeriodClose: "September", status: "open",
+    logo: "ukzn.jpeg"
+}, {
+    id: 7, name: "University of the Free State", abbr: "UFS", type: "University",
+    province: "Free State", city: "Bloemfontein",
+    description: "A comprehensive university providing diverse academic opportunities across education, law, health sciences, humanities, natural sciences, business, and other disciplines.",
+    website: "https://www.ufs.ac.za/", appUrl: "https://apply.ufs.ac.za/Application/Start",
+    appOpenDate: "", appCloseDate: "", appFee: "",
+    appPeriodOpen: "April", appPeriodClose: "September", status: "open",
+    logo: "ufs.jpeg"
+}, {
+    id: 8, name: "North-West University", abbr: "NWU", type: "University",
+    province: "North West", city: "Potchefstroom",
+    description: "A multi-campus university known for quality teaching and research, offering programmes across education, engineering, health sciences, business, law, science, and the humanities.",
+    website: "https://www.nwu.ac.za/", appUrl: "https://studies.nwu.ac.za/apply",
+    appOpenDate: "", appCloseDate: "", appFee: "",
+    appPeriodOpen: "April", appPeriodClose: "September", status: "open",
+    logo: "nwu.jpeg"
+}, {
+    id: 9, name: "University of the Western Cape", abbr: "UWC", type: "University",
+    province: "Western Cape", city: "Cape Town",
+    description: "A research-oriented university committed to academic excellence, innovation, and social impact, with programmes spanning law, health sciences, education, science, and the humanities.",
+    website: "https://www.uwc.ac.za/", appUrl: "https://www.uwc.ac.za/admission-and-enrolment/apply",
+    appOpenDate: "", appCloseDate: "", appFee: "",
+    appPeriodOpen: "April", appPeriodClose: "September", status: "open",
+    logo: "uwc.jpeg"
+}, {
+    id: 10, name: "Rhodes University", abbr: "RU", type: "University",
+    province: "Eastern Cape", city: "Makhanda",
+    description: "A research-intensive university known for its strong academic environment, personalised learning experience, and excellence in journalism, humanities, science, commerce, and research.",
+    website: "https://www.ru.ac.za/", appUrl: "https://ross.ru.ac.za/",
+    appOpenDate: "", appCloseDate: "", appFee: "",
+    appPeriodOpen: "April", appPeriodClose: "September", status: "open",
+    logo: "ru.jpeg"
+}, {
+    id: 11, name: "University of South Africa", abbr: "UNISA", type: "University",
+    province: "Gauteng", city: "Pretoria",
+    description: "Africa's leading open-distance learning university, providing flexible study opportunities across a wide range of undergraduate, postgraduate, and professional programmes.",
+    website: "https://www.unisa.ac.za/", appUrl: "https://www.unisa.ac.za/sites/corporate/default/Apply-for-admission",
+    appOpenDate: "", appCloseDate: "", appFee: "",
+    appPeriodOpen: "August", appPeriodClose: "October", status: "open",
+    logo: "unisa.jpeg"
+}, {
+    id: 12, name: "University of Limpopo", abbr: "UL", type: "University",
+    province: "Limpopo", city: "Polokwane",
+    description: "A comprehensive university focused on academic development, research, and community engagement, offering programmes in health sciences, science, education, humanities, management, and agriculture.",
+    website: "https://www.ul.ac.za/", appUrl: "https://www.ul.ac.za/",
+    appOpenDate: "", appCloseDate: "", appFee: "",
+    appPeriodOpen: "April", appPeriodClose: "September", status: "open",
+    logo: "ul.jpeg"
+}, {
+    id: 13, name: "University of Venda", abbr: "UNIVEN", type: "University",
+    province: "Limpopo", city: "Thohoyandou",
+    description: "A comprehensive university committed to producing skilled graduates through teaching, research, innovation, and community engagement across science, technology, agriculture, health, education, and humanities.",
+    website: "https://www.univen.ac.za/", appUrl: "https://www.univen.ac.za/students/how-to-apply/",
+    appOpenDate: "", appCloseDate: "", appFee: "",
+    appPeriodOpen: "April", appPeriodClose: "September", status: "open",
+    logo: "univen.jpeg"
+}, {
+    id: 14, name: "University of Zululand", abbr: "UNIZULU", type: "University",
+    province: "KwaZulu-Natal", city: "Richards Bay",
+    description: "A comprehensive university offering career-focused and academic programmes across education, science, commerce, law, agriculture, arts, and humanities.",
+    website: "https://www.unizulu.ac.za/", appUrl: "https://www.unizulu.ac.za/apply/",
+    appOpenDate: "", appCloseDate: "", appFee: "",
+    appPeriodOpen: "April", appPeriodClose: "September", status: "open",
+    logo: "unizulu.jpeg"
+}, {
+    id: 15, name: "University of Fort Hare", abbr: "UFH", type: "University",
+    province: "Eastern Cape", city: "Alice",
+    description: "A historically significant university with a strong tradition of academic development, research, leadership, and community engagement across diverse fields of study.",
+    website: "https://www.ufh.ac.za/", appUrl: "https://www.ufh.ac.za/apply/",
+    appOpenDate: "", appCloseDate: "", appFee: "",
+    appPeriodOpen: "April", appPeriodClose: "September", status: "open",
+    logo: "ufh.jpeg"
+}, {
+    id: 16, name: "Walter Sisulu University", abbr: "WSU", type: "University",
+    province: "Eastern Cape", city: "Mthatha",
+    description: "A comprehensive university focused on accessible higher education, professional development, research, and community impact across health sciences, business, education, science, and humanities.",
+    website: "https://www.wsu.ac.za/", appUrl: "https://applications.wsu.ac.za/",
+    appOpenDate: "", appCloseDate: "", appFee: "",
+    appPeriodOpen: "April", appPeriodClose: "September", status: "open",
+    logo: "wsu.jpeg"
+}, {
+    id: 17, name: "University of Mpumalanga", abbr: "UMP", type: "University",
+    province: "Mpumalanga", city: "Mbombela",
+    description: "A young, comprehensive university offering career-focused programmes in agriculture, education, ICT, hospitality, and management sciences, designed to meet regional and national needs.",
+    website: "https://www.ump.ac.za/", appUrl: "https://www.ump.ac.za/apply/",
+    appOpenDate: "", appCloseDate: "", appFee: "",
+    appPeriodOpen: "April", appPeriodClose: "September", status: "open",
+    logo: "ump.jpeg"
+}, {
+    id: 18, name: "Sol Plaatje University", abbr: "SPU", type: "University",
+    province: "Northern Cape", city: "Kimberley",
+    description: "The Northern Cape's flagship university, focused on teacher education, commerce, ICT, and heritage studies, with a growing research and innovation agenda.",
+    website: "https://www.spu.ac.za/", appUrl: "https://www.spu.ac.za/apply/",
+    appOpenDate: "", appCloseDate: "", appFee: "",
+    appPeriodOpen: "April", appPeriodClose: "September", status: "open",
+    logo: "spu.jpeg"
+}, {
+    id: 19, name: "Central University of Technology", abbr: "CUT", type: "University of Technology",
+    province: "Free State", city: "Bloemfontein",
+    description: "A university of technology focused on applied research, innovation, and industry-aligned programmes in engineering, ICT, health, business, and education.",
+    website: "https://www.cut.ac.za/", appUrl: "https://www.cut.ac.za/apply/",
+    appOpenDate: "", appCloseDate: "", appFee: "",
+    appPeriodOpen: "April", appPeriodClose: "September", status: "open",
+    logo: "cut.jpeg"
+}, {
+    id: 20, name: "Vaal University of Technology", abbr: "VUT", type: "University of Technology",
+    province: "Gauteng", city: "Vanderbijlpark",
+    description: "A university of technology offering career-focused programmes in engineering, applied sciences, ICT, management, and health sciences, with strong industry links.",
+    website: "https://www.vut.ac.za/", appUrl: "https://www.vut.ac.za/apply/",
+    appOpenDate: "", appCloseDate: "", appFee: "",
+    appPeriodOpen: "April", appPeriodClose: "September", status: "open",
+    logo: "vut.jpeg"
+}, {
+    id: 21, name: "Tshwane University of Technology", abbr: "TUT", type: "University of Technology",
+    province: "Gauteng", city: "Pretoria",
+    description: "One of South Africa's largest universities of technology, offering practical, industry-relevant programmes across engineering, ICT, business, health, and the arts.",
+    website: "https://www.tut.ac.za/", appUrl: "https://www.tut.ac.za/apply/",
+    appOpenDate: "", appCloseDate: "", appFee: "",
+    appPeriodOpen: "April", appPeriodClose: "September", status: "open",
+    logo: "tut.jpeg"
+}, {
+    id: 22, name: "Durban University of Technology", abbr: "DUT", type: "University of Technology",
+    province: "KwaZulu-Natal", city: "Durban",
+    description: "A university of technology known for applied research and career-focused programmes in engineering, health sciences, business, ICT, and the arts.",
+    website: "https://www.dut.ac.za/", appUrl: "https://www.dut.ac.za/apply/",
+    appOpenDate: "", appCloseDate: "", appFee: "",
+    appPeriodOpen: "April", appPeriodClose: "September", status: "open",
+    logo: "dut.jpeg"
+}, {
+    id: 23, name: "Mangosuthu University of Technology", abbr: "MUT", type: "University of Technology",
+    province: "KwaZulu-Natal", city: "Umlazi",
+    description: "A university of technology focused on engineering, health sciences, management, and ICT, with a strong commitment to community development.",
+    website: "https://www.mut.ac.za/", appUrl: "https://www.mut.ac.za/apply/",
+    appOpenDate: "", appCloseDate: "", appFee: "",
+    appPeriodOpen: "April", appPeriodClose: "September", status: "open",
+    logo: "mut.jpeg"
+}, {
+    id: 24, name: "Cape Peninsula University of Technology", abbr: "CPUT", type: "University of Technology",
+    province: "Western Cape", city: "Cape Town",
+    description: "The Western Cape's largest university of technology, offering applied programmes in engineering, ICT, health, business, education, and design.",
+    website: "https://www.cput.ac.za/", appUrl: "https://www.cput.ac.za/apply/",
+    appOpenDate: "", appCloseDate: "", appFee: "",
+    appPeriodOpen: "April", appPeriodClose: "September", status: "open",
+    logo: "cput.jpeg"
+}, {
+    id: 25, name: "Sefako Makgatho Health Sciences University", abbr: "SMU", type: "University",
+    province: "Gauteng", city: "Pretoria",
+    description: "A specialised health sciences university offering programmes in medicine, dentistry, pharmacy, allied health, and nursing, with a strong clinical focus.",
+    website: "https://www.smu.ac.za/", appUrl: "https://www.smu.ac.za/apply/",
+    appOpenDate: "", appCloseDate: "", appFee: "",
+    appPeriodOpen: "April", appPeriodClose: "September", status: "open",
+    logo: "smu.jpeg"
+}, {
+    id: 26, name: "Nelson Mandela University", abbr: "NMU", type: "University",
+    province: "Eastern Cape", city: "Port Elizabeth",
+    description: "A comprehensive university named after Nelson Mandela, offering programmes across business, engineering, health sciences, education, law, science, and the arts.",
+    website: "https://www.mandela.ac.za/", appUrl: "https://www.mandela.ac.za/apply/",
+    appOpenDate: "", appCloseDate: "", appFee: "",
+    appPeriodOpen: "April", appPeriodClose: "September", status: "open",
+    logo: "nmu.jpeg"
+}];
+
+window.STATIC_INSTITUTIONS = STATIC_INSTITUTIONS;
+window.MyTertiaryInstitutions = STATIC_INSTITUTIONS;
+
+// ============================================================
+// HELPERS
+// ============================================================
+const $  = (id) => document.getElementById(id);
+const $$all = (sel) => Array.from(document.querySelectorAll(sel));
+
+const LOGO_FALLBACK = "mytertiaryza-favicon.png";
+
+function escapeHTML(s) {
+  return String(s || "")
+    .replace(/&/g, "&amp;")
+    .replace(/</g, "&lt;")
+    .replace(/>/g, "&gt;")
+    .replace(/"/g, "&quot;")
+    .replace(/'/g, "&#039;");
+}
+
+
+function logoTag(inst, size = 48) {
+  // 1. Get the exact root URL (e.g., http://127.0.0.1:5500/)
+  const baseURL = window.location.origin + "/";
+  
+  // 2. Clean the filename
+  const fileName = inst.logo ? inst.logo.trim() : LOGO_FALLBACK;
+  
+  // 3. Build the absolute URL
+  const src = baseURL + fileName;
+  const fallbackSrc = baseURL + LOGO_FALLBACK;
+  
+  const alt = `${inst.name || "Institution"} logo`;
+  
+  return `<img class="inst-logo" src="${escapeHTML(src)}" alt="${escapeHTML(alt)}"
+            loading="eager" 
+            onerror="this.onerror=null;this.src='${fallbackSrc}';"
+            style="width:${size}px;height:${size}px; object-fit: contain;">`;
+}
+
+// ============================================================
+// DIRECTORY / CARDS
+// ============================================================
+let activeTab = "all";
+let provinceFilter = "";
+let searchFilter = "";
+
+function getAllInstitutions() {
+  const live = (window.MyTertiaryData?.universities || []).map(u => ({
+    id: u._id || u.id,
+    name: u.name,
+    abbr: u.abbreviation || u.abbr,
+    type: u.type,
+    province: u.province,
+    city: u.city,
+    description: u.description,
+    website: u.websiteUrl || u.website,
+    appUrl: u.applicationUrl || u.appUrl,
+    appOpenDate: u.applicationOpeningDate,
+    appCloseDate: u.applicationClosingDate,
+    appFee: u.applicationFee,
+    status: u.applicationStatus || u.status,
+    logo: u.logo
+  }));
+  return live.length ? live : STATIC_INSTITUTIONS;
+}
+
+function renderInstitutions() {
+  const grid = $("cardGrid");
+  if (!grid) return;
+
+  let list = getAllInstitutions();
+
+  if (activeTab === "university") {
+    list = list.filter(i => i.type === "University");
+  } else if (activeTab === "tech") {
+    list = list.filter(i => (i.type || "").includes("Technology"));
+  }
+
+  if (provinceFilter) {
+    list = list.filter(i => i.province === provinceFilter);
+  }
+
+  if (searchFilter) {
+    const q = searchFilter.toLowerCase();
+    list = list.filter(i =>
+      (i.name || "").toLowerCase().includes(q) ||
+      (i.abbr || "").toLowerCase().includes(q)
+    );
+  }
+
+  const countEl = $("resultCount");
+  if (countEl) countEl.textContent = `${list.length} institution${list.length === 1 ? "" : "s"}`;
+
+  if (!list.length) {
+    grid.innerHTML = `<p style="padding:24px;text-align:center;color:var(--gray-500);">No institutions match your filters.</p>`;
+    return;
+  }
+
+  grid.innerHTML = list.map(inst => `
+    <div class="institution-card" data-id="${escapeHTML(String(inst.id))}">
+      <div class="institution-card-header">
+        ${logoTag(inst, 56)}
+        <div class="institution-card-title">
+          <h3>${escapeHTML(inst.name || "")}</h3>
+          <span class="inst-abbr">${escapeHTML(inst.abbr || "")}</span>
+        </div>
+      </div>
+      <div class="institution-card-body">
+        <p class="inst-location">
+          <i class="fas fa-location-dot"></i>
+          ${escapeHTML(inst.city || "")}${inst.city && inst.province ? ", " : ""}${escapeHTML(inst.province || "")}
+        </p>
+        <p class="inst-desc">${escapeHTML((inst.description || "").slice(0, 120))}${inst.description && inst.description.length > 120 ? "…" : ""}</p>
+      </div>
+      <div class="institution-card-actions" style="display: flex; flex-direction: column; gap: 8px;">
+        <div style="display: flex; gap: 8px; width: 100%;">
+            <button class="btn btn-details" style="flex:1;" data-details="${escapeHTML(String(inst.id))}">
+              <i class="fas fa-circle-info"></i> Details
+            </button>
+            <button class="btn btn-details" style="flex:1; background: var(--gray-100); color: var(--gray-700);" data-campus="${escapeHTML(String(inst.id))}">
+              <i class="fas fa-camera"></i> View Campus
+            </button>
+        </div>
+        <a class="btn btn-apply" style="width: 100%;" href="${escapeHTML(inst.appUrl || inst.website || "#")}"
+           ${inst.appUrl ? 'target="_blank" rel="noopener noreferrer"' : ""}>
+          <i class="fas fa-paper-plane"></i> Apply Now
+        </a>
+      </div>
+    </div>
+  `).join("");
+
+  grid.querySelectorAll("[data-details]").forEach(btn => {
+    btn.addEventListener("click", () => openDetailModal(btn.dataset.details));
+  });
+  
+  grid.querySelectorAll("[data-campus]").forEach(btn => {
+    btn.addEventListener("click", () => openCampusModal(btn.dataset.campus));
+  });
+}
+
+// ============================================================
+// DETAIL MODAL
+// ============================================================
+function openDetailModal(id) {
+  const inst = getAllInstitutions().find(i => String(i.id) === String(id));
+  if (!inst) return;
+  const content = $("modalContent");
+  if (!content) return;
+
+  content.innerHTML = `
+    <div class="modal-institution-header">
+      ${logoTag(inst, 80)}
+      <div>
+        <h2>${escapeHTML(inst.name || "")}</h2>
+        <p class="modal-subtitle">${escapeHTML(inst.abbr || "")}${inst.city ? " · " + escapeHTML(inst.city) : ""}${inst.province ? ", " + escapeHTML(inst.province) : ""}</p>
+      </div>
+    </div>
+    <div class="modal-section">
+      <h4>About</h4>
+      <p>${escapeHTML(inst.description || "")}</p>
+    </div>
+    <div class="modal-section modal-grid">
+      <div><label>Application Open</label><span>${escapeHTML(inst.appOpenDate || "—")}</span></div>
+      <div><label>Application Close</label><span>${escapeHTML(inst.appCloseDate || "—")}</span></div>
+      <div><label>Application Fee</label><span>${escapeHTML(inst.appFee || "—")}</span></div>
+    </div>
+    <div class="modal-actions">
+      <a class="btn btn-apply" href="${escapeHTML(inst.appUrl || inst.website || "#")}"
+         ${inst.appUrl ? 'target="_blank" rel="noopener noreferrer"' : ""}>
+        <i class="fas fa-paper-plane"></i> Apply Now
+      </a>
+      <button class="btn btn-details" data-campus="${escapeHTML(String(inst.id))}" style="background: var(--gray-100); color: var(--gray-700);">
+        <i class="fas fa-camera"></i> View Campus
+      </button>
+      <a class="btn btn-details" href="${escapeHTML(inst.website || "#")}"
+         ${inst.website ? 'target="_blank" rel="noopener noreferrer"' : ""}>
+        <i class="fas fa-globe"></i> Website
+      </a>
+    </div>
+  `;
+
+  content.querySelector("[data-campus]")?.addEventListener("click", (e) => {
+      $("detailModal")?.classList.remove("show");
+      openCampusModal(e.currentTarget.dataset.campus);
+  });
+
+  $("detailModal")?.classList.add("show");
+}
+
+// ============================================================
+// CAMPUS GALLERY MODAL
+// ============================================================
+function openCampusModal(id) {
+    const inst = getAllInstitutions().find(i => String(i.id) === String(id));
+    if (!inst) return;
+    
+    $("campusModalTitle").innerHTML = `<i class="fas fa-images" style="color:var(--gold-dark);"></i> ${escapeHTML(inst.name)} Campus`;
+    
+    const grid = $("campusGalleryGrid");
+    const emptyState = $("campusEmptyState");
+    grid.innerHTML = "";
+    
+    const maxImages = 4;
+    let imagesLoaded = 0;
+    const abbrClean = (inst.abbr || "").toLowerCase().replace(/[^a-z0-9]/g, "");
+    const baseURL = window.location.origin + window.location.pathname.replace(/\/[^\/]*$/, '/');
+    
+    for (let i = 1; i <= maxImages; i++) {
+        const imgSrc = `${baseURL}campuses/campus-${abbrClean}${i > 1 ? "-" + i : ""}.jpeg`;
+        
+        const img = document.createElement("img");
+        img.src = imgSrc;
+        img.alt = `${inst.name} Campus Photo ${i}`;
+        img.loading = "lazy";
+        
+        img.onload = () => {
+            imagesLoaded++;
+            grid.appendChild(img);
+            emptyState.style.display = "none";
+        };
+        img.onerror = () => {};
+    }
+    
+    setTimeout(() => {
+        if (imagesLoaded === 0) {
+            grid.innerHTML = "";
+            emptyState.style.display = "block";
+        } else {
+            emptyState.style.display = "none";
+        }
+    }, 500);
+
+    $("campusModal").classList.add("show");
+}
+
+// ============================================================
+// AUTOCOMPLETE SEARCH LOGIC
+// ============================================================
+function initSearch() {
+    const searchInput = $("topSearch");
+    const autocompleteBox = $("searchAutocomplete");
+    const directorySection = $("directory");
+
+    if (!searchInput || !autocompleteBox) return;
+
+    searchInput.addEventListener("input", (e) => {
+        const query = e.target.value.toLowerCase().trim();
+        autocompleteBox.innerHTML = "";
+        
+        if (!query) {
+            autocompleteBox.style.display = "none";
+            searchFilter = "";
+            renderInstitutions();
+            return;
+        }
+
+        const matches = getAllInstitutions().filter(inst => 
+            (inst.name || "").toLowerCase().includes(query) || 
+            (inst.abbr || "").toLowerCase().includes(query)
+        ).slice(0, 6);
+
+        if (matches.length === 0) {
+            autocompleteBox.style.display = "none";
+            return;
+        }
+
+        autocompleteBox.innerHTML = matches.map(inst => `
+            <div style="padding: 12px 16px; cursor: pointer; border-bottom: 1px solid var(--border-light); display: flex; align-items: center; gap: 12px;" 
+                 class="autocomplete-item" 
+                 onmouseover="this.style.background='var(--bg-body)'" 
+                 onmouseout="this.style.background='transparent'"
+                 onclick="selectSearchResult('${escapeHTML(String(inst.id))}', '${escapeHTML(inst.name)}')">
+                ${logoTag(inst, 28)}
+                <div>
+                    <div style="font-weight: 600; font-size: 0.9rem; color: var(--text-main);">${escapeHTML(inst.name)}</div>
+                    <div style="font-size: 0.75rem; color: var(--text-muted);">${escapeHTML(inst.abbr)} · ${escapeHTML(inst.province)}</div>
+                </div>
+            </div>
+        `).join("");
+
+        autocompleteBox.style.display = "block";
+    });
+
+    document.addEventListener("click", (e) => {
+        if (!searchInput.contains(e.target) && !autocompleteBox.contains(e.target)) {
+            autocompleteBox.style.display = "none";
+        }
+    });
+
+    searchInput.addEventListener("keydown", (e) => {
+        if (e.key === "Enter") {
+            e.preventDefault();
+            const firstItem = autocompleteBox.querySelector(".autocomplete-item");
+            if (firstItem && autocompleteBox.style.display === "block") {
+                firstItem.click();
+            } else {
+                searchFilter = searchInput.value.trim();
+                renderInstitutions();
+                if (directorySection) {
+                    window.scrollTo({ top: directorySection.offsetTop - 100, behavior: "smooth" });
+                }
+            }
+        }
+    });
+}
+
+window.selectSearchResult = function(id, name) {
+    const searchInput = $("topSearch");
+    const autocompleteBox = $("searchAutocomplete");
+    const directorySection = $("directory");
+
+    if (searchInput) searchInput.value = name;
+    if (autocompleteBox) autocompleteBox.style.display = "none";
+    
+    searchFilter = name;
+    activeTab = "all";
+    provinceFilter = "";
+    
+    $$all("#tabContainer .tab").forEach(t => t.classList.remove("active"));
+    $$all("#tabContainer .tab")[0]?.classList.add("active");
+    const provSelect = $("provinceFilter");
+    if (provSelect) provSelect.value = "";
+
+    renderInstitutions();
+
+    if (directorySection) {
+        const yOffset = -100;
+        const y = directorySection.getBoundingClientRect().top + window.pageYOffset + yOffset;
+        window.scrollTo({ top: y, behavior: "smooth" });
+    }
+};
+
+// ============================================================
+// FILTER / TAB BINDINGS
+// ============================================================
+function initDirectory() {
+  const grid = $("cardGrid");
+  if (!grid) return;
+
+  $$all("#tabContainer .tab").forEach(tab => {
+    tab.addEventListener("click", () => {
+      $$all("#tabContainer .tab").forEach(t => t.classList.remove("active"));
+      tab.classList.add("active");
+      activeTab = tab.dataset.tab;
+      
+      searchFilter = "";
+      if ($("topSearch")) $("topSearch").value = "";
+      
+      renderInstitutions();
+    });
+  });
+
+  $("provinceFilter")?.addEventListener("change", (e) => {
+    provinceFilter = e.target.value;
+    renderInstitutions();
+  });
+
+  renderInstitutions();
+}
+
+// ============================================================
+// MODAL BINDINGS
+// ============================================================
+function initModals() {
+  ["detailModal", "qualModal", "dashboardModal", "developerModal", "campusModal"].forEach(id => {
+    const modal = $(id);
+    if (!modal) return;
+    modal.addEventListener("click", (e) => {
+      if (e.target === modal) modal.classList.remove("show");
+    });
+  });
+
+  $("modalClose")?.addEventListener("click", () => $("detailModal")?.classList.remove("show"));
+  $("qualModalClose")?.addEventListener("click", () => $("qualModal")?.classList.remove("show"));
+  $("dashboardModalClose")?.addEventListener("click", () => $("dashboardModal")?.classList.remove("show"));
+  $("developerModalClose")?.addEventListener("click", () => $("developerModal")?.classList.remove("show"));
+  $("developerModalCancel")?.addEventListener("click", () => $("developerModal")?.classList.remove("show"));
+  $("campusModalClose")?.addEventListener("click", () => $("campusModal")?.classList.remove("show"));
+
+  $("developerLink")?.addEventListener("click", (e) => {
+    e.preventDefault();
+    $("developerModal")?.classList.add("show");
+  });
+}
+
+// ============================================================
+// NAVIGATION (sidebar + mobile + drawer + scrollspy)
+// ============================================================
+function scrollToSection(sectionId) {
+  const el = $(sectionId);
+  if (el) el.scrollIntoView({ behavior: "smooth", block: "start" });
+}
+
+function initNavigation() {
+  // Sidebar click handling
+  $$all(".left-sidebar .nav-item").forEach(link => {
+    link.addEventListener("click", (e) => {
+      e.preventDefault();
+      // Don't instantly highlight here, let the scrollspy handle it as the page scrolls.
+      scrollToSection(link.dataset.section);
+    });
+  });
+
+  // Mobile Nav
+  $$all(".mobile-nav-item[data-target]").forEach(btn => {
+    btn.addEventListener("click", () => {
+      $$all(".mobile-nav-item").forEach(b => b.classList.remove("active"));
+      btn.classList.add("active");
+      scrollToSection(btn.dataset.target);
+    });
+  });
+
+  const drawer = $("mobileDrawer");
+  const overlay = $("mobileDrawerOverlay");
+  const openDrawer = () => {
+    drawer?.classList.add("open");
+    drawer?.setAttribute("aria-hidden", "false");
+    overlay?.classList.add("show");
+  };
+  const closeDrawer = () => {
+    drawer?.classList.remove("open");
+    drawer?.setAttribute("aria-hidden", "true");
+    overlay?.classList.remove("show");
+  };
+  $("mobileNavMore")?.addEventListener("click", openDrawer);
+  $("mobileDrawerClose")?.addEventListener("click", closeDrawer);
+  overlay?.addEventListener("click", closeDrawer);
+
+  $$all(".mobile-drawer-item[data-target]").forEach(btn => {
+    btn.addEventListener("click", () => {
+      scrollToSection(btn.dataset.target);
+      closeDrawer();
+    });
+  });
+
+  $("floatingHomeBtn")?.addEventListener("click", () => {
+    window.scrollTo({ top: 0, behavior: "smooth" });
+  });
+
+  // SCROLLSPY (Automatically highlight nav based on scroll)
+  const sections = $$all('main section[id]');
+  const navLinks = $$all('.left-sidebar .nav-item');
+  
+  if (sections.length > 0 && navLinks.length > 0) {
+      const observerOptions = {
+          root: null,
+          rootMargin: '-100px 0px -60% 0px', // Adjusts the trigger point
+          threshold: 0
+      };
+
+      const observer = new IntersectionObserver((entries) => {
+          entries.forEach(entry => {
+              if (entry.isIntersecting) {
+                  const currentId = entry.target.id;
+                  navLinks.forEach(link => {
+                      link.classList.remove('active');
+                      if (link.dataset.section === currentId) {
+                          link.classList.add('active');
+                      }
+                  });
+              }
+          });
+      }, observerOptions);
+
+      sections.forEach(section => {
+          observer.observe(section);
+      });
+  }
+}
+
+// ============================================================
+// DASHBOARD MODAL
+// ============================================================
+function initDashboardModal() {
+  const btn = $("dashboardIconBtn");
+  if (!btn) return;
+  btn.addEventListener("click", () => {
+    const content = $("dashboardModalContent");
+    if (content) {
+      content.innerHTML = `
+        <p style="color:var(--gray-600);font-size:0.9rem;margin-bottom:12px;">Sign in to view your personalised dashboard, saved institutions, and application tracking.</p>
+        <a href="student-login.html" class="btn btn-apply" style="display:inline-flex;">
+          <i class="fas fa-user"></i> Sign In / Register
+        </a>
+      `;
+    }
+    $("dashboardModal")?.classList.add("show");
+  });
+}
+
+// ============================================================
+// INIT
+// ============================================================
+document.addEventListener("DOMContentLoaded", () => {
+  initDirectory();
+  initSearch();
+  initModals();
+  initNavigation();
+  initDashboardModal();
+
+  window.addEventListener("mytertiary:data-ready", () => {
+    renderInstitutions();
+  });
+});
