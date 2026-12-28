@@ -1,0 +1,16 @@
+{
+  "name": "mytertiary-ai-functions",
+  "private": true,
+  "engines": {
+    "node": "20"
+  },
+  "main": "index.js",
+  "scripts": {
+    "lint": "echo 'Add lint checks before deployment'"
+  },
+  "dependencies": {
+    "firebase-admin": "^13.0.2",
+    "firebase-functions": "^6.3.2",
+    "openai": "^4.77.0"
+  }
+}
